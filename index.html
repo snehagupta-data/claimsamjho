@@ -255,6 +255,11 @@ document.querySelectorAll("[data-sample]").forEach((btn) => {
 document.getElementById("fileInput").onchange = async (e) => {
   const file = e.target.files[0];
   if (!file) return;
+  const errBox = document.getElementById("error");
+  const showErr = (m) => { errBox.textContent = m; errBox.style.display = "block"; };
+  errBox.style.display = "none";
+  if (file.size > 10 * 1024 * 1024) { showErr("This file is too big. Please upload a file smaller than 10 MB."); return; }
+  if (!/pdf|text|image/.test(file.type)) { showErr("This file type is not supported. Please upload a PDF, TXT or photo of the rejection letter."); return; }
   letterBox.value = "";
   counter.textContent = "0 / 10,000 characters";
   document.getElementById("fileName").textContent = "Attached: " + file.name;
@@ -269,16 +274,27 @@ document.getElementById("fileInput").onchange = async (e) => {
         const content = await page.getTextContent();
         text += content.items.map((it) => it.str).join(" ") + "\n";
       }
+      if (text.trim().length < 50) {
+        showErr("We could not read text from this PDF. It may be a scanned photo. Please upload a clear photo of the letter, or paste the letter text in the box.");
+        document.getElementById("fileName").textContent = "";
+        return;
+      }
       if (text.trim()) {
         letterBox.value = text.trim().slice(0, 10000);
         counter.textContent = letterBox.value.length.toLocaleString("en-IN") + " / 10,000 characters";
         uploadedFile = null;
         return;
       }
-    } catch (err) { /* text na nikle to file waise hi jayegi */ }
+    } catch (err) {
+      showErr("We could not open this PDF. Please check the file, or paste the letter text in the box.");
+      document.getElementById("fileName").textContent = "";
+      return;
+    }
   }
   if (file.type === "text/plain") {
-    letterBox.value = (await file.text()).slice(0, 10000);
+    const t = await file.text();
+    if (t.trim().length < 50) { showErr("This file has almost no text. Please upload the full rejection letter, or paste it in the box."); document.getElementById("fileName").textContent = ""; return; }
+    letterBox.value = t.slice(0, 10000);
     counter.textContent = letterBox.value.length.toLocaleString("en-IN") + " / 10,000 characters";
     uploadedFile = null;
     return;
@@ -311,6 +327,16 @@ document.getElementById("checkBtn").onclick = async () => {
   errorBox.style.display = "none";
   document.getElementById("result").style.display = "none";
 
+  if (letterText && letterText.length < 50) {
+    errorBox.textContent = "This looks too short to be a rejection letter. Please paste the full letter.";
+    errorBox.style.display = "block";
+    return;
+  }
+  if (letterText && !/claim|policy|insur|hospital|reject|health/i.test(letterText)) {
+    errorBox.textContent = "This does not look like a health insurance claim rejection letter. Please paste or upload the rejection letter from your insurer.";
+    errorBox.style.display = "block";
+    return;
+  }
   if (!letterText && !uploadedFile) {
     errorBox.textContent = "Paste the rejection letter first, or upload the file.";
     errorBox.style.display = "block";
