@@ -391,7 +391,8 @@ document.getElementById("checkBtn").onclick = async () => {
 
 function render(d) {
   // Policy ka proof link nahi mila to fair/unfair mat bolo
-  if (!d.proof_link) {
+  const noProof = !d.proof_link;
+  if (noProof) {
     d.verdict = "Need more information";
     d.verdict_reason = "We could not find the clause in your policy document, so we cannot say if this rejection is fair.";
     d.what_could_change = "";
@@ -420,17 +421,17 @@ function render(d) {
     </div>
 
     <div class="grid">
-      <div class="card">
+      ${noProof ? "" : `<div class="card">
         <h3>Timeline</h3>
         <ul class="timeline">${timeline}</ul>
-      </div>
+      </div>`}
       <div class="card">
         <h3>What to do next</h3>
         <ol class="steps">${steps}</ol>
       </div>
     </div>
 
-    <div class="grid">
+    ${noProof ? "" : `<div class="grid">
       <div class="card">
         <h3>The proof</h3>
         <blockquote>"${esc(d.proof_clause)}"</blockquote>
@@ -440,7 +441,7 @@ function render(d) {
         <h3>Documents to keep ready</h3>
         <ul class="checklist">${docs}</ul>
       </div>
-    </div>
+    </div>`}
 
     <div class="card">
       <h3>Message to your insurer</h3>
