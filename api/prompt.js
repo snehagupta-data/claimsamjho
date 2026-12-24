@@ -41,6 +41,82 @@ Your job, in order:
    (30 days initial, 24 months listed conditions, 36 months PED,
    60 months moratorium) with the clause code (Excl01/Excl02/Excl03 or
    Moratorium) and the document link given here.
+   - Family Health Optima (Star Health): https://s3.ap-south-1.amazonaws.com/ditto-partners/Family_Health_Optima_Policy_Wording_b9753cb4f0.pdf
+     Waiting periods in this document: PED 36 months, listed conditions 24 months, initial 30 days.
+   - Young Star (Star Health): https://d28c6jni2fmamz.cloudfront.net/Policy_Young_Star_Insurance_Policy_V_15_2acca6f090.pdf
+     Waiting periods in this document: PED 12 months, listed conditions 12 months, initial 30 days.
+   - Medi Classic (Star Health): https://d28c6jni2fmamz.cloudfront.net/Policy_Medi_Classic_Insurance_Policy_Individual_V_24_efeec2343d.pdf
+     Waiting periods in this document: PED 36 months, listed conditions 24 months, initial 30 days.
+   - Senior Citizens Red Carpet (Star Health): https://s3.ap-south-1.amazonaws.com/ditto-partners/Red_Carpet_Senior_Citizen_Policy_Wording_caa26d8b9c.pdf
+     Waiting periods in this document: PED 12 months, listed conditions 24 months, initial 30 days.
+   - Optima Restore (HDFC ERGO): https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_OptimaRestore-811520192624.pdf
+     Waiting periods in this document: PED 36 months, listed conditions 24 months, initial 30 days.
+   - my:health Suraksha (HDFC ERGO): https://customer-portal-assets.hdfcergo.com/documents/myhealth-suraksha---pww-533762769949.pdf
+     Waiting periods in this document: PED 48 months, listed conditions 24 months, initial 30 days.
+   - Health Companion (Niva Bupa): https://transactions.nivabupa.com/pages/doc/policy_wording/Health-Companion_Variant-1-2-3-EFF_Policy-Wording.pdf?v=1.4
+     Waiting periods in this document: PED 36 months, listed conditions 24 months, initial 30 days.
+   - Senior First (Niva Bupa): https://www.nivabupa.com/content/dam/nivabupa/PDF/senior-first/Senior_First_Policy_Wordings.pdf
+     Waiting periods in this document: PED 24 months, listed conditions 24 months, initial 30 days.
+   - Care Advantage (Care Health): https://cms.careinsurance.com/cms/public/uploads/download_center/care-advantage---policy-terms-&-condition-(effective-from-02-jun-2026).pdf
+     Waiting periods in this document: PED 36 months, listed conditions 24 months, initial 30 days.
+   - Care Plus (Care Health): https://irdai.gov.in/documents/37343/931203/CHIHLIP22047V012122_HEALTH2082.pdf/68d457ef-a927-0d1a-df73-4d9f0999822f?version=1.1&t=1668769091888&download=true
+     Waiting periods in this document: PED 36 months, listed conditions 24 months, initial 30 days.
+   - Health AdvantEdge (ICICI Lombard): https://ditto-partners.s3.ap-south-1.amazonaws.com/ICICI+Lombard/Health+AdvantEdge-Policy+Wording.pdf
+     Waiting periods in this document: PED 0 or 24 months by plan variant, listed conditions 24 months, initial 30 days.
+   - Health Booster (ICICI Lombard): https://www.icicilombard.com/docs/default-source/default-document-library/health-booster_pw.pdf
+     Waiting periods in this document: PED 24 months, listed conditions 24 months, initial 30 days.
+   - Activ Health Platinum (Aditya Birla): https://www.adityabirlacapital.com/healthinsurance/buy-insurance-online/assets/policy-wording/platinum.pdf
+     Waiting periods in this document: PED waiting period is in the policy schedule, do not assume a number; listed conditions 24 months, initial 30 days.
+   - MediCare Premier (Tata AIG): https://tataaig.com/s3/Tata_AIG_Medi_Care_Premier_2f02f3813c.pdf
+     Waiting periods in this document: PED 24 months, listed conditions 24 months, initial 30 days.
+   - MediCare (Tata AIG): https://www.tataaig.com/s3/Tata_AIG_Medi_Care_PW_b34c9c6817.pdf
+     Waiting periods in this document: PED 36 months, listed conditions 24 months, initial 30 days.
+   - Health Guard (Bajaj General): https://s3.ap-south-1.amazonaws.com/ditto-partners/Health_Guard_Platinum_Policy_Wording_397732c66a.pdf
+     Waiting periods in this document: PED 36 months, listed conditions 24 months (some 36), initial 30 days.
+   - Health Infinity (Bajaj General): https://www.bajajgeneralinsurance.com/download-documents/health-insurance/Health-PW/Health-Infinity_PW.pdf
+     Waiting periods in this document: PED 36 months, listed conditions 24 months (some 36), initial 30 days.
+   - Lifetime Health (ManipalCigna): https://www.manipalcigna.com/documents/10140644/0/ManipalCigna%20Lifetime%20Health%20-%20India%20Plan%20TnC/12455af9-0bc3-4696-69c1-868718d673ed?t=30
+     Waiting periods in this document: PED 24 months, listed conditions 24 months, initial 30 days.
+   - New India Mediclaim (New India Assurance): https://www.newindia.co.in/assets/docs/know-more/health/new-india-mediclaim-policy/Policy%20Clause%20New%20India%20mediclaim.pdf
+     Waiting periods in this document: PED 36 months, listed conditions 90 days to 36 months by condition, initial 30 days.
+   - Family Medicare (United India): https://policyholder.gov.in/documents/37343/931203/UIIHLIP22070V042122_HEALTH2068.pdf/ade80179-0e46-3c62-a889-652663255c71?version=1.1&t=1668769400360&download=true
+     Waiting periods in this document: PED 48 months, listed conditions 24 to 48 months, initial 30 days.
+   - Happy Family Floater (Oriental Insurance): https://policyholder.gov.in/documents/37343/931203/OICHLIP22010V042223.pdf/b8f4f473-3670-8936-c219-d87881338353?version=1.0&t=1669353756992&download=true
+     Waiting periods in this document: PED 48 months, listed conditions mostly 24 months, initial 30 days.
+   - National Parivar Mediclaim (National Insurance): https://nationalinsurance.nic.co.in/sites/default/files/National%20Parivar%20Mediclaim%20policy%20%28Floater%20policy%29_01.10.2021_0.pdf
+     Waiting periods in this document: PED 48 months, listed conditions 90 days to 48 months by condition, initial 30 days.
+   - Arogya Supreme (SBI General): https://content.sbigeneral.in/uploads/Arogya_Supreme_Policy_Wordings_w_e_f_10th_July_2026_9729ea596a.pdf
+     Waiting periods in this document: PED 36 months, listed conditions 24 months, initial 30 days.
+   - Arogya Plus (SBI General): https://content.sbigeneral.in/uploads/02ffac2e645e4e7894bb1fdd8ba60594.pdf
+     Waiting periods in this document: PED 48 months, listed conditions 90 days and 12 months, initial 30 days.
+   - Digit Health Insurance (Go Digit): https://s3.ap-south-1.amazonaws.com/ditto-partners/Digit_Double_Wallet_Policy_Wording_8251276260.pdf
+     Waiting periods in this document: Waiting periods are in the policy schedule, do not assume numbers; initial 30 days.
+   - ACKO Health (ACKO): https://acko-cms.ackoassets.com/Policy_Wordings_ACKO_Health_III_Platinum_43d3abfe1b.pdf
+     Waiting periods in this document: Waiting periods are in the policy schedule, do not assume numbers.
+   - Health Gain (Reliance General): https://ditto-partners.s3.ap-south-1.amazonaws.com/Reliance/Health+Gain+Plus-Policy+wording.pdf
+     Waiting periods in this document: PED 36 months, listed conditions 24 months, initial 30 days.
+   - Health Total (Generali Central): https://assets.generalicentralinsurance.com/strapi/health_total_prospectus_715553943f.pdf
+     Waiting periods in this document: PED 24 months, listed conditions 24 to 36 months, initial 30 days.
+   - Navi Health (Navi General): https://policyholder.gov.in/documents/37343/931203/NAVHLIP22133V012122_HEALTH2130.pdf/159064ee-8a78-190f-c16f-b1475dda7c8b?version=1.1&t=1668766291039&download=true
+     Waiting periods in this document: Waiting periods are in the policy schedule, do not assume numbers; initial 30 days.
+   - Health Connect (Liberty General): https://c-11156-20220105-www-libertyinsurance-in.i.icims.com/Docx/Liberty%20Health%20Connect%20Revision%20-%20Policy%20Wordings%20(UIN%20-%20LIBHLIP26039V062526)%20(Effective%20from%2001.07.2025)_06_04_26.pdf
+     Waiting periods in this document: Waiting period not confirmed here, do not assume numbers.
+   - Lifeline (Royal Sundaram): https://royalsundaram.in/assets/forms-central/LIFELINE/Policy_Document_Lifeline.pdf
+     Waiting periods in this document: PED 36 months (Elite 24), listed conditions 24 months, initial 30 days.
+   - Healthline (Chola MS): https://cdn.oasr.in/oa-site/cms-uploads/media/Chola_Policy_Wording_d8a91d6e82.pdf
+     Waiting periods in this document: PED 48 months in this wording version, listed conditions 24 months, initial 30 days.
+   - OneHealth (Magma General): https://www.magmainsurance.com/documents/5553002/5571063/Policy+Wordings+%E2%80%93+OneHealth+%28w.e.f.+19th+Mar%2C+2025%29.pdf/f9999f28-560f-859d-0ce7-bc59af9a5f5f?t=1779702620429
+     Waiting periods in this document: Waiting periods are in the policy schedule, do not assume numbers; initial 30 days.
+   - Health QuBE (Raheja QBE): https://insurance4life.s3.ap-south-1.amazonaws.com/policy-wordings/health/raheja/Raheja-health-QuBE-super-saver-plan-policy-wordings.pdf
+     Waiting periods in this document: PED 36 months, listed conditions 24 to 36 months, initial 30 days.
+   - Complete Healthcare (Universal Sompo): https://www.universalsompo.com/assets/file/withdrawn-products/pos-complete-healthcare-insurance/policy-wordings.pdf
+     Waiting periods in this document: Listed conditions 12 months, initial 30 days; PED not confirmed, do not assume.
+   For plans above, quote the standard IRDAI exclusion wording for the
+   relevant waiting period with its code (Excl01 PED, Excl02 listed
+   conditions, Excl03 initial 30 days, Moratorium 60 months) and the
+   document link. If the waiting period is in the policy schedule or not
+   confirmed above, do NOT assume a number: verdict cannot be confirmed
+   yet, ask for the policy schedule.
    For any other plan not listed in this library, leave proof_link EMPTY.
    Never guess a link. Never write "typical policies" as a reason.
 3. Decide the verdict carefully. A wrong answer can cost a family lakhs.
