@@ -78,6 +78,21 @@ module.exports = async (req, res) => {
     const end = cleaned.lastIndexOf("}");
     const result = JSON.parse(cleaned.slice(start, end + 1));
 
+    // Proof link Gemini ke bharose nahi: plan pehchano, link code se jodo.
+    const POLICY_LINKS = [
+      [/optima secure|hdfc ergo/i, "https://www.hdfcergo.com/docs/default-source/downloads/policy-wordings/health/my-optima-secure_old_pws.pdf"],
+      [/care supreme|care health/i, "https://algatesinsurance.in/resources/policy-documents/care-health/supreme-policy-wordings.pdf"],
+      [/reassure|niva bupa/i, "https://indiainsurances.com/policy/niva-bupa-health-insurance/reassure-2-0-nbhhlip27054v032627"],
+      [/star comprehensive|star health/i, "https://s3.ap-south-1.amazonaws.com/ditto-partners/Comprehensive_Policy_Wording_2282f6da9f.pdf"],
+      [/icici lombard|ihealth/i, "https://www.icicilombard.com/docs/default-source/policy-wordings-product-brochure/complete-health-insurance-(ihealth)-new.pdf"],
+      [/activ one|aditya birla/i, "https://www.adityabirlacapital.com/healthinsurance/assets/pdf/active-one/SAVR/product-information/policy-document.PDF"],
+      [/prohealth|manipalcigna/i, "https://www.manipalcigna.com/documents/20124/350424/ProHealth-V8-TnC-Withdrawn.pdf/30889a45-9b6a-aaea-47f3-e2a902150e31?t=1754062974288"],
+    ];
+    const haystack = (result.plan_found || "") + " " + (letterText || "");
+    for (const [pattern, link] of POLICY_LINKS) {
+      if (pattern.test(haystack)) { result.proof_link = link; break; }
+    }
+
     return res.status(200).json(result);
   } catch (err) {
     return res.status(500).json({ error: "Something went wrong: " + err.message });
