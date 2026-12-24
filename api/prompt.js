@@ -79,6 +79,8 @@ Reply with ONLY valid JSON, no markdown fences, in this exact shape:
   "key_facts": ["short fact 1", "short fact 2", "short fact 3"],
   "timeline": [{"date": "18 Aug 2021", "event": "First policy started"}, {"date": "Nov 2026", "event": "Hospitalisation and claim"}],
   "follow_up_question": "If verdict is 'Cannot confirm yet', the one exact question/document needed. Otherwise empty string.",
+  "months_elapsed": 0,
+  "waiting_months": 0,
   "verdict": "Rejection looks unfair | Rejection looks fair | Cannot confirm yet",
   "verdict_reason": "2-4 simple sentences explaining why, with dates counted clearly",
   "what_could_change": "one short line: what fact, if different, would change this verdict",

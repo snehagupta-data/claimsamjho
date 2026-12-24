@@ -88,6 +88,15 @@ module.exports = async (req, res) => {
       [/activ one|aditya birla/i, "https://www.adityabirlacapital.com/healthinsurance/assets/pdf/active-one/SAVR/product-information/policy-document.PDF"],
       [/prohealth|manipalcigna/i, "https://www.manipalcigna.com/documents/20124/350424/ProHealth-V8-TnC-Withdrawn.pdf/30889a45-9b6a-aaea-47f3-e2a902150e31?t=1754062974288"],
     ];
+    // Hisaab aur verdict takraye to hisaab jeetega
+    if (result.months_elapsed > 0 && result.waiting_months > 0) {
+      if (result.months_elapsed > result.waiting_months && /fair/i.test(result.verdict) && !/unfair/i.test(result.verdict)) {
+        result.verdict = "Rejection looks unfair";
+      }
+      if (result.months_elapsed < result.waiting_months && /unfair/i.test(result.verdict)) {
+        result.verdict = "Rejection looks fair";
+      }
+    }
     const haystack = (result.plan_found || "") + " " + (letterText || "");
     for (const [pattern, link] of POLICY_LINKS) {
       if (pattern.test(haystack)) { result.proof_link = link; break; }
