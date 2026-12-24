@@ -252,12 +252,37 @@ document.querySelectorAll("[data-sample]").forEach((btn) => {
   };
 });
 
-document.getElementById("fileInput").onchange = (e) => {
+document.getElementById("fileInput").onchange = async (e) => {
   const file = e.target.files[0];
   if (!file) return;
   letterBox.value = "";
   counter.textContent = "0 / 10,000 characters";
   document.getElementById("fileName").textContent = "Attached: " + file.name;
+  // PDF/TXT ka text box me dikhao, taaki customer padh sake ki kya bheja ja raha hai
+  if (file.type === "application/pdf" && window.pdfjsLib) {
+    try {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      let text = "";
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        text += content.items.map((it) => it.str).join(" ") + "\n";
+      }
+      if (text.trim()) {
+        letterBox.value = text.trim().slice(0, 10000);
+        counter.textContent = letterBox.value.length.toLocaleString("en-IN") + " / 10,000 characters";
+        uploadedFile = null;
+        return;
+      }
+    } catch (err) { /* text na nikle to file waise hi jayegi */ }
+  }
+  if (file.type === "text/plain") {
+    letterBox.value = (await file.text()).slice(0, 10000);
+    counter.textContent = letterBox.value.length.toLocaleString("en-IN") + " / 10,000 characters";
+    uploadedFile = null;
+    return;
+  }
   const reader = new FileReader();
   reader.onload = () => {
     uploadedFile = { base64: reader.result.split(",")[1], type: file.type };
@@ -397,5 +422,6 @@ function render(d) {
   result.scrollIntoView({ behavior: "smooth" });
 }
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </body>
 </html>
