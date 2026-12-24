@@ -153,6 +153,19 @@ Your job, in order:
    document link. If the waiting period is in the policy schedule or not
    confirmed above, do NOT assume a number: verdict cannot be confirmed
    yet, ask for the policy schedule.
+
+   Verified clause page numbers (PDF pages, use only these):
+   - Optima Secure: PED Excl01 p.17, listed Excl02 p.17, initial Excl03 p.18, moratorium p.20 (this old wording says eight continuous years; do not quote 60 months against it, rely on current IRDAI moratorium rule and say the document is an older wording).
+   - Care Supreme: PED Excl01 p.33, listed Excl02 p.34, initial Excl03 p.35, moratorium p.46.
+   - ReAssure 2.0: PED Clause 5.1.1 p.14, listed Clause 5.1.2 p.15, initial Clause 5.1.3 p.15.
+   - Star Comprehensive: PED Excl01 p.7, listed Excl02 p.7, initial Excl03 p.8, moratorium p.11.
+   - Family Health Optima: PED Excl01 p.22, listed Excl02 p.22, initial Excl03 p.23, moratorium p.30.
+   - ICICI Complete Health iHealth: PED Excl01 p.6 (24 months, 48 months if sum insured up to Rs 2 lakh), listed Excl02 p.6, initial Excl03 p.6.
+   - Activ One: PED Excl01 p.10, listed Excl02 p.10, initial Excl03 p.11, moratorium p.17.
+   - ProHealth: PED p.25, listed p.25, moratorium p.31.
+   - Tata AIG MediCare: PED Excl01 p.19, listed Excl02 p.19, initial Excl03 p.20, moratorium p.27.
+   - Bajaj Health Guard: PED Excl01 p.10, listed Excl02 p.10, initial Excl03 p.11, moratorium p.15.
+   When the verdict uses one of these clauses, put its page in proof_reference, for example "Excl01, page 17". For all other plans, no page number.
    For any other plan not listed in this library, leave proof_link EMPTY.
    Never guess a link. Never write "typical policies" as a reason.
 3. Decide the verdict carefully. A wrong answer can cost a family lakhs.
