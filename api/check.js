@@ -34,25 +34,36 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: { temperature: 0.2 },
-        }),
-      }
-    );
+    // Gemini kabhi kabhi "high demand" bol kar mana kar deta hai.
+    // Isliye 3 baar koshish karo, beech me thoda ruk kar.
+    let response, data;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      response = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
+          },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: { temperature: 0.2 },
+          }),
+        }
+      );
+      data = await response.json();
+      if (response.ok) break;
+      const msg = data.error?.message || "";
+      const busy = response.status === 503 || /high demand|overloaded/i.test(msg);
+      if (!busy || attempt === 3) break;
+      await new Promise((r) => setTimeout(r, attempt * 4000));
+    }
 
-    const data = await response.json();
     if (!response.ok) {
       return res.status(502).json({
-        error: "Gemini error: " + (data.error?.message || response.status),
+        error:
+          "The AI is busy right now. Please wait a minute and press Check my claim again.",
       });
     }
 
