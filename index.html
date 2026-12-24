@@ -211,7 +211,7 @@
 
   <div id="result"></div>
 
-  <footer>Automated guidance, not legal advice. We do not store your letter; a third-party AI processes it.</footer>
+  <footer>Automated guidance, not legal advice.</footer>
 </div>
 
 <script>
@@ -238,6 +238,10 @@ const counter = document.getElementById("counter");
 
 letterBox.addEventListener("input", () => {
   counter.textContent = letterBox.value.length.toLocaleString("en-IN") + " / 10,000 characters";
+  // Naya text ya sample = purani file hata do, warna galat letter chala jayega
+  uploadedFile = null;
+  document.getElementById("fileInput").value = "";
+  document.getElementById("fileName").textContent = "";
 });
 
 document.querySelectorAll("[data-sample]").forEach((btn) => {
@@ -251,6 +255,8 @@ document.querySelectorAll("[data-sample]").forEach((btn) => {
 document.getElementById("fileInput").onchange = (e) => {
   const file = e.target.files[0];
   if (!file) return;
+  letterBox.value = "";
+  counter.textContent = "0 / 10,000 characters";
   document.getElementById("fileName").textContent = "Attached: " + file.name;
   const reader = new FileReader();
   reader.onload = () => {
@@ -325,6 +331,19 @@ document.getElementById("checkBtn").onclick = async () => {
 };
 
 function render(d) {
+  // Policy ka proof link nahi mila to fair/unfair mat bolo
+  if (!d.proof_link) {
+    d.verdict = "Need more information";
+    d.verdict_reason = "We could not find the clause in your policy document, so we cannot say if this rejection is fair.";
+    d.what_could_change = "";
+    d.proof_clause = "Policy clause not found yet";
+    d.proof_reference = "";
+    d.next_steps = [
+      "Send the message below to your insurer's grievance team.",
+      "Check the clause they send against your policy document."
+    ];
+    d.draft_message = "Dear Grievance Team,\nPlease send me the exact policy clause and page number used to reject my claim, the policy wording document, and your waiting period calculation. Please also review the rejection.\n\nClaim number: [claim number]\nName: [your name]";
+  }
   const timeline = (d.timeline || []).map((t) =>
     `<li><span class="date">${esc(t.date)}</span><span class="event">${esc(t.event)}</span></li>`).join("");
   const steps = (d.next_steps || []).map((s) => `<li>${esc(s)}</li>`).join("");

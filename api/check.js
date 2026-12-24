@@ -37,9 +37,11 @@ module.exports = async (req, res) => {
     // Gemini kabhi kabhi "high demand" bol kar mana kar deta hai.
     // Isliye 3 baar koshish karo, beech me thoda ruk kar.
     let response, data;
-    for (let attempt = 1; attempt <= 3; attempt++) {
+    const models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      const model = models[Math.min(attempt - 1, models.length - 1)];
       response = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
         {
           method: "POST",
           headers: {
@@ -56,7 +58,7 @@ module.exports = async (req, res) => {
       if (response.ok) break;
       const msg = data.error?.message || "";
       const busy = response.status === 503 || /high demand|overloaded/i.test(msg);
-      if (!busy || attempt === 3) break;
+      if (!busy || attempt === 4) break;
       await new Promise((r) => setTimeout(r, attempt * 4000));
     }
 

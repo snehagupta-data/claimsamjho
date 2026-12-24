@@ -33,13 +33,16 @@ Your job, in order:
      of the listed conditions, surgeries/treatments shall be excluded until the
      expiry of 24 months of continuous coverage after the date of inception of
      the first Policy." Hernia is a listed condition.
-   For any other Indian health plan, use the IRDAI standard clause wording
-   above (30 days initial, 24 months listed conditions, 36 months PED,
-   60 months moratorium), name the clause code (Excl01/Excl02/Excl03 or
-   Moratorium), and set proof_link to the insurer's official website policy
-   wording page if you know it confidently; otherwise leave proof_link empty
-   and say in proof_reference: "Standard IRDAI clause — verify the page in
-   your policy wording document."
+   - Star Health Star Comprehensive: https://s3.ap-south-1.amazonaws.com/ditto-partners/Comprehensive_Policy_Wording_2282f6da9f.pdf
+   - ICICI Lombard Complete Health Insurance (iHealth): https://www.icicilombard.com/docs/default-source/policy-wordings-product-brochure/complete-health-insurance-(ihealth)-new.pdf
+   - Aditya Birla Activ One: https://www.adityabirlacapital.com/healthinsurance/assets/pdf/active-one/SAVR/product-information/policy-document.PDF
+   - ManipalCigna ProHealth: https://www.manipalcigna.com/documents/20124/350424/ProHealth-V8-TnC-Withdrawn.pdf/30889a45-9b6a-aaea-47f3-e2a902150e31?t=1754062974288
+   For the four plans above, use the IRDAI standard clause wording
+   (30 days initial, 24 months listed conditions, 36 months PED,
+   60 months moratorium) with the clause code (Excl01/Excl02/Excl03 or
+   Moratorium) and the document link given here.
+   For any other plan not listed in this library, leave proof_link EMPTY.
+   Never guess a link. Never write "typical policies" as a reason.
 3. Decide the verdict carefully. A wrong answer can cost a family lakhs.
    Check these Indian rules every time:
    - Waiting periods: 30 days initial, up to 24 months for listed conditions,
