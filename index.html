@@ -147,6 +147,8 @@
     white-space: pre-wrap; background: #fff; border: 1px solid var(--border);
     border-radius: 8px; padding: 16px; font-size: 15px;
   }
+  .plans-link { color: var(--green); font-weight: 600; text-decoration: none; border-bottom: 1px solid transparent; padding: 2px 6px; border-radius: 6px; transition: background .2s ease, border-color .2s ease; }
+  .plans-link:hover { background: #E9F5ED; border-bottom-color: var(--green); }
   footer {
     margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
     font-size: 13px; color: var(--muted); text-align: center;
@@ -212,7 +214,7 @@
 
   <div id="result"></div>
 
-  <footer>Automated guidance, not legal advice. · <a href="/plans.html">See plans we can check</a></footer>
+  <footer>Automated guidance, not legal advice. · <a class="plans-link" href="/plans.html">See plans we can check →</a></footer>
 </div>
 
 <script>
