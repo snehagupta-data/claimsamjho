@@ -81,12 +81,13 @@
     font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
     border-radius: 8px; padding: 11px 18px; border: 1px solid var(--button-border);
     background: #fff; color: var(--text); display: inline-block;
-    transition: background .15s ease, border-color .15s ease;
+    transition: background .15s ease, border-color .15s ease, transform .12s ease, box-shadow .15s ease;
   }
   button:hover, .upload-btn:hover { background: #F3EFE3; }
   button:focus-visible, .upload-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
   .primary { background: var(--green); border-color: var(--green); color: #fff; }
-  .primary:hover { background: var(--green-hover); }
+  .primary:hover { background: var(--green-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(20,96,63,.22); }
+  .primary:active { transform: translateY(0) scale(.985); box-shadow: 0 1px 4px rgba(20,96,63,.18); }
   .primary:disabled { background: #7FA98F; border-color: #7FA98F; cursor: wait; }
   .file-name { font-size: 13px; color: var(--muted); }
   .file-hint { font-size: 13px; color: var(--muted); margin-left: auto; }
