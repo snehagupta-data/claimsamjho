@@ -272,7 +272,15 @@ document.getElementById("fileInput").onchange = async (e) => {
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const content = await page.getTextContent();
-        text += content.items.map((it) => it.str).join(" ") + "\n";
+        let lastY = null;
+        for (const it of content.items) {
+          const y = Math.round(it.transform[5]);
+          if (lastY !== null && Math.abs(y - lastY) > 2) text += "\n";
+          else if (text && !text.endsWith(" ") && !text.endsWith("\n")) text += " ";
+          text += it.str;
+          lastY = y;
+        }
+        text += "\n\n";
       }
       if (text.trim().length < 50) {
         showErr("We could not read text from this PDF. It may be a scanned photo. Please upload a clear photo of the letter, or paste the letter text in the box.");
