@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClaimSamjho — Claim rejected? Check where you stand.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF8F2;
+    --card: #FFFDF9;
+    --border: #E6E0D2;
+    --text: #17201B;
+    --muted: #5B635E;
+    --green: #14603F;
+    --green-hover: #0B4A2C;
+    --input-border: #6B7280;
+    --button-border: #B9B4A6;
+    --privacy-bg: #FDF3E3;
+    --privacy-border: #E8CFA0;
+    --unfair-bg: #E9F5ED;
+    --unfair-border: #9CC7AC;
+    --unfair-text: #14603F;
+    --info-bg: #FDF3E3;
+    --info-border: #E8CFA0;
+    --info-text: #8A5300;
+    --fair-bg: #FDECEC;
+    --fair-border: #F0B4B4;
+    --fair-text: #991B1B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; font-size: 16px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 48px; }
+
+  /* Header */
+  header {
+    display: flex; align-items: center; gap: 10px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    width: 36px; height: 36px; border-radius: 8px; background: var(--green);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 700; line-height: 1;
+  }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+  .brand span { color: var(--green); }
+  .tagline { font-size: 13px; color: var(--muted); }
+
+  /* Hero */
+  .hero { padding: 32px 0 8px; }
+  h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  h1 .green { color: var(--green); }
+  .hero p { margin-top: 12px; font-size: 17px; color: var(--text); }
+  .trust { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+  .privacy {
+    margin-top: 24px; background: var(--privacy-bg); border: 1px solid var(--privacy-border);
+    border-radius: 10px; padding: 14px 16px; font-size: 15px;
+  }
+
+  /* Cards and input */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 24px; margin-top: 16px;
+  }
+  .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+  label { font-weight: 600; font-size: 15px; display: block; margin-bottom: 8px; }
+  .label-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .counter { font-size: 13px; color: var(--muted); font-weight: 400; }
+  textarea {
+    width: 100%; min-height: 170px; padding: 12px 14px; font: inherit; font-size: 15px;
+    border: 1px solid var(--input-border); border-radius: 8px; resize: vertical; background: #fff;
+  }
+  textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: transparent; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+  button, .upload-btn {
+    font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+    border-radius: 8px; padding: 11px 18px; border: 1px solid var(--button-border);
+    background: #fff; color: var(--text); display: inline-block;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  button:hover, .upload-btn:hover { background: #F3EFE3; }
+  button:focus-visible, .upload-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .primary { background: var(--green); border-color: var(--green); color: #fff; }
+  .primary:hover { background: var(--green-hover); }
+  .primary:disabled { background: #7FA98F; border-color: #7FA98F; cursor: wait; }
+  .file-name { font-size: 13px; color: var(--muted); }
+  .file-hint { font-size: 13px; color: var(--muted); margin-left: auto; }
+
+  .progress { display: none; margin-top: 16px; }
+  .progress li { list-style: none; padding: 4px 0 4px 24px; position: relative; color: var(--muted); font-size: 15px; }
+  .progress li::before {
+    content: ""; position: absolute; left: 4px; top: 12px; width: 9px; height: 9px;
+    border-radius: 50%; background: #D8D2C0;
+  }
+  .progress li.active { color: var(--text); font-weight: 600; }
+  .progress li.active::before, .progress li.done::before { background: var(--green); }
+  .error {
+    display: none; margin-top: 16px; background: var(--fair-bg); border: 1px solid var(--fair-border);
+    color: var(--fair-text); border-radius: 8px; padding: 12px 16px; font-size: 15px;
+  }
+
+  /* Result */
+  #result { display: none; margin-top: 32px; }
+  .result-head { font-size: 15px; margin-bottom: 12px; }
+  .result-head strong { font-weight: 700; }
+  .result-head span { color: var(--muted); }
+  .verdict { border-radius: 10px; padding: 24px; border: 1px solid; }
+  .verdict.unfair { background: var(--unfair-bg); border-color: var(--unfair-border); }
+  .verdict.unfair h2 { color: var(--unfair-text); }
+  .verdict.fair { background: var(--fair-bg); border-color: var(--fair-border); }
+  .verdict.fair h2 { color: var(--fair-text); }
+  .verdict.unsure { background: var(--info-bg); border-color: var(--info-border); }
+  .verdict.unsure h2 { color: var(--info-text); }
+  .verdict h2 { font-size: 22px; font-weight: 700; }
+  .verdict p { margin-top: 8px; }
+  .verdict .change { margin-top: 12px; }
+  .followup {
+    margin-top: 16px; background: var(--card); border: 1px dashed var(--privacy-border);
+    border-radius: 8px; padding: 12px 16px;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid .card { margin-top: 16px; }
+  .timeline { list-style: none; border-left: 2px solid var(--green); padding-left: 16px; }
+  .timeline li { padding: 6px 0; }
+  .timeline .date { font-weight: 700; display: block; }
+  .timeline .event { color: var(--muted); font-size: 15px; }
+  blockquote {
+    border-left: 3px solid var(--green); padding: 4px 0 4px 14px; margin: 12px 0;
+    font-style: italic;
+  }
+  .ref { font-size: 14px; color: var(--muted); }
+  .ref a { color: var(--green); font-weight: 600; }
+  ol.steps { padding-left: 20px; }
+  ol.steps li { padding: 4px 0; }
+  .checklist { list-style: none; }
+  .checklist li { padding: 6px 0; }
+  .checklist label { font-weight: 400; display: flex; gap: 10px; align-items: flex-start; cursor: pointer; margin: 0; }
+  .checklist input { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--green); }
+  .checklist input:checked + span { text-decoration: line-through; color: var(--muted); }
+  .message-text {
+    white-space: pre-wrap; background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px; font-size: 15px;
+  }
+  footer {
+    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--muted); text-align: center;
+  }
+  @media (max-width: 640px) {
+    h1 { font-size: 28px; }
+    .grid { grid-template-columns: 1fr; }
+    .file-hint { margin-left: 0; }
+  }
+  @media print {
+    .input-card, .privacy, .progress, footer { display: none !important; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">+</div>
+    <div>
+      <div class="brand">Claim<span>Samjho</span></div>
+      <div class="tagline">Health insurance, explained simply</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Claim rejected? Check <span class="green">where you stand.</span></h1>
+    <p>Paste your rejection letter. No insurance knowledge needed.</p>
+    <p class="trust">No sign-up needed &middot; For Indian health insurance claims</p>
+    <div class="privacy">
+      <strong>We don't store your letter.</strong> A third-party AI processes it.
+      Remove your name and policy number before pasting.
+    </div>
+  </section>
+
+  <section class="card input-card">
+    <div class="label-row">
+      <label for="letter">Your rejection letter</label>
+      <span class="counter" id="counter">0 / 10,000 characters</span>
+    </div>
+    <textarea id="letter" maxlength="10000" placeholder="Paste the letter here"></textarea>
+    <div class="row">
+      <button class="primary" id="checkBtn">Check my claim &rarr;</button>
+      <label class="upload-btn">
+        Upload PDF
+        <input type="file" id="fileInput" accept=".pdf,.txt,image/*" hidden>
+      </label>
+      <button type="button" data-sample="0">Sample 1</button>
+      <button type="button" data-sample="1">Sample 2</button>
+      <button type="button" data-sample="2">Sample 3</button>
+      <span class="file-hint">PDF, TXT or photo</span>
+    </div>
+    <div class="file-name" id="fileName" style="margin-top:8px;"></div>
+    <ul class="progress" id="progress">
+      <li>Reading your letter</li>
+      <li>Finding the policy wording</li>
+      <li>Checking the clause and dates</li>
+      <li>Writing your next steps</li>
+    </ul>
+    <div class="error" id="error"></div>
+  </section>
+
+  <div id="result"></div>
+
+  <footer>Automated guidance, not legal advice. We do not store your letter; a third-party AI processes it.</footer>
+</div>
+
+<script>
+const SAMPLES = [
+`Dear Customer,
+Your claim of Rs 3,42,000 for hospitalisation from 5 to 9 November 2026 for a heart attack and angioplasty is rejected.
+Your HDFC ERGO Optima Secure policy (sum insured Rs 10 lakh) first started on 18 August 2021 and has been renewed without a break.
+Reason: You did not disclose hypertension, which you have had since 2018, when you bought the policy.`,
+
+`Dear Customer,
+Your claim of Rs 1,86,500 for hospitalisation from 19 to 24 October 2026 for diabetic foot infection surgery is rejected.
+Your Care Supreme policy (Care Health Insurance, sum insured Rs 7 lakh) is a renewal policy. The current policy period is 10 February 2026 to 9 February 2027. You had declared type 2 diabetes since 2019.
+Reason: Pre-existing diseases and their complications are covered only after a 36-month waiting period, which is not yet complete.`,
+
+`Dear Customer,
+Your claim of Rs 94,000 for hospitalisation from 14 to 15 September 2026 for inguinal hernia repair is rejected.
+Your Niva Bupa ReAssure 2.0 policy (sum insured Rs 10 lakh) first started on 6 May 2025 and was renewed on 6 May 2026. You had no health insurance before this. Hernia was diagnosed in August 2026.
+Reason: Hernia is a listed condition with a 24-month waiting period, which is not yet complete.`
+];
+
+let uploadedFile = null;
+const letterBox = document.getElementById("letter");
+const counter = document.getElementById("counter");
+
+letterBox.addEventListener("input", () => {
+  counter.textContent = letterBox.value.length.toLocaleString("en-IN") + " / 10,000 characters";
+});
+
+document.querySelectorAll("[data-sample]").forEach((btn) => {
+  btn.onclick = () => {
+    letterBox.value = SAMPLES[Number(btn.dataset.sample)];
+    letterBox.dispatchEvent(new Event("input"));
+    letterBox.focus();
+  };
+});
+
+document.getElementById("fileInput").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  document.getElementById("fileName").textContent = "Attached: " + file.name;
+  const reader = new FileReader();
+  reader.onload = () => {
+    uploadedFile = { base64: reader.result.split(",")[1], type: file.type };
+  };
+  reader.readAsDataURL(file);
+};
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function verdictClass(v) {
+  if (/unfair/i.test(v)) return "unfair";
+  if (/fair/i.test(v)) return "fair";
+  return "unsure";
+}
+
+document.getElementById("checkBtn").onclick = async () => {
+  const btn = document.getElementById("checkBtn");
+  const errorBox = document.getElementById("error");
+  const progress = document.getElementById("progress");
+  const steps = progress.querySelectorAll("li");
+  const letterText = letterBox.value.trim();
+
+  errorBox.style.display = "none";
+  document.getElementById("result").style.display = "none";
+
+  if (!letterText && !uploadedFile) {
+    errorBox.textContent = "Paste the rejection letter first, or upload the file.";
+    errorBox.style.display = "block";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Checking...";
+  progress.style.display = "block";
+  steps.forEach((li) => (li.className = ""));
+  let step = 0;
+  steps[0].className = "active";
+  const timer = setInterval(() => {
+    if (step < steps.length - 1) {
+      steps[step].className = "done";
+      step++;
+      steps[step].className = "active";
+    }
+  }, 6000);
+
+  try {
+    const res = await fetch("/api/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        letterText,
+        fileBase64: uploadedFile?.base64,
+        fileType: uploadedFile?.type,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+    render(data);
+  } catch (err) {
+    errorBox.textContent = err.message;
+    errorBox.style.display = "block";
+  } finally {
+    clearInterval(timer);
+    progress.style.display = "none";
+    btn.disabled = false;
+    btn.innerHTML = "Check my claim &rarr;";
+  }
+};
+
+function render(d) {
+  const timeline = (d.timeline || []).map((t) =>
+    `<li><span class="date">${esc(t.date)}</span><span class="event">${esc(t.event)}</span></li>`).join("");
+  const steps = (d.next_steps || []).map((s) => `<li>${esc(s)}</li>`).join("");
+  const docs = (d.documents_needed || []).map((doc) =>
+    `<li><label><input type="checkbox"><span>${esc(doc)}</span></label></li>`).join("");
+
+  document.getElementById("result").innerHTML = `
+    <p class="result-head"><strong>Your result</strong> <span>&middot; ${esc(d.plan_found)}</span></p>
+
+    <div class="verdict ${verdictClass(d.verdict)}">
+      <h2>${esc(d.verdict)}</h2>
+      <p>${esc(d.verdict_reason)}</p>
+      ${d.what_could_change ? `<p class="change"><strong>What could change this:</strong> ${esc(d.what_could_change)}</p>` : ""}
+      ${d.follow_up_question ? `<div class="followup"><strong>One thing is missing:</strong> ${esc(d.follow_up_question)}</div>` : ""}
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Timeline</h3>
+        <ul class="timeline">${timeline}</ul>
+      </div>
+      <div class="card">
+        <h3>What to do next</h3>
+        <ol class="steps">${steps}</ol>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>The proof</h3>
+        <blockquote>"${esc(d.proof_clause)}"</blockquote>
+        <p class="ref">${esc(d.proof_reference)}${d.proof_link ? ` &middot; <a href="${esc(d.proof_link)}" target="_blank" rel="noopener">Open policy document</a>` : ""}</p>
+      </div>
+      <div class="card">
+        <h3>Documents to keep ready</h3>
+        <ul class="checklist">${docs}</ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Message to your insurer</h3>
+      <div class="message-text" id="draftMessage">${esc(d.draft_message)}</div>
+      <div class="row">
+        <button class="primary" onclick="navigator.clipboard.writeText(document.getElementById('draftMessage').innerText).then(()=>this.textContent='Copied')">Copy message</button>
+        <button onclick="window.print()">Download answer</button>
+      </div>
+    </div>`;
+
+  const result = document.getElementById("result");
+  result.style.display = "block";
+  result.scrollIntoView({ behavior: "smooth" });
+}
+</script>
+</body>
+</html>
