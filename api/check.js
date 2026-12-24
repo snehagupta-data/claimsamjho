@@ -38,8 +38,8 @@ module.exports = async (req, res) => {
     // Isliye 3 baar koshish karo, beech me thoda ruk kar.
     let response, data;
     const models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
-    for (let attempt = 1; attempt <= 4; attempt++) {
-      const model = models[Math.min(attempt - 1, models.length - 1)];
+    for (let attempt = 1; attempt <= 6; attempt++) {
+      const model = models[(attempt - 1) % models.length];
       response = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
         {
@@ -58,14 +58,14 @@ module.exports = async (req, res) => {
       if (response.ok) break;
       const msg = data.error?.message || "";
       const busy = response.status === 503 || /high demand|overloaded/i.test(msg);
-      if (!busy || attempt === 4) break;
+      if (!busy || attempt === 6) break;
       await new Promise((r) => setTimeout(r, attempt * 4000));
     }
 
     if (!response.ok) {
       return res.status(502).json({
         error:
-          "The AI is busy right now. Please wait a minute and press Check my claim again.",
+          "We could not check your letter just now. Please wait a minute and press Check my claim again. Your letter is still in the box.",
       });
     }
 
@@ -132,9 +132,31 @@ module.exports = async (req, res) => {
         result.verdict = "Rejection looks fair";
       }
     }
-    const haystack = (result.plan_found || "") + " " + (letterText || "");
+    // Tareekh ka hisaab code karega, AI nahi
+    const d1 = Date.parse(result.policy_start_date || "");
+    const d2 = Date.parse(result.hospitalisation_date || "");
+    if (!isNaN(d1) && !isNaN(d2)) {
+      if (d2 < d1) {
+        result.verdict = "Cannot confirm yet";
+        result.follow_up_question = result.follow_up_question || "The hospitalisation date in this letter is before the policy start date. Please check both dates in the letter.";
+      } else {
+        result.months_elapsed = Math.floor((d2 - d1) / (1000 * 60 * 60 * 24 * 30.44));
+        if (result.waiting_months > 0) {
+          if (result.months_elapsed > result.waiting_months && /fair/i.test(result.verdict) && !/unfair/i.test(result.verdict)) result.verdict = "Rejection looks unfair";
+          if (result.months_elapsed < result.waiting_months && /unfair/i.test(result.verdict)) result.verdict = "Rejection looks fair";
+        }
+      }
+    }
+    // Plan naam ajeeb likha ho to bhi pehchano: space/nishan hata kar milao
+    const norm = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const haystack = norm((result.plan_found || "") + " " + (letterText || ""));
     for (const [pattern, link] of POLICY_LINKS) {
-      if (pattern.test(haystack)) { result.proof_link = link; break; }
+      const name = norm(pattern.source.replace(/\\s\+/g, " ").replace(/\\/g, ""));
+      if (name && haystack.includes(name)) { result.proof_link = link; break; }
+    }
+    const haystackRaw = (result.plan_found || "") + " " + (letterText || "");
+    for (const [pattern, link] of POLICY_LINKS) {
+      if (!result.proof_link && pattern.test(haystackRaw)) { result.proof_link = link; break; }
     }
 
     return res.status(200).json(result);
